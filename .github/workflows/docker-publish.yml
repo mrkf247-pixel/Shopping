@@ -29,7 +29,8 @@ jobs:
       - name: Build and Push Shopping Client
         uses: docker/build-push-action@v7
         with:
-          context: .
-          file: ./Shopping.Client/Dockerfile
+          context: ./Shopping
+          file: ./Shopping/Shopping.Client/Dockerfile
           push: true
           tags: ngskmr9/shoppingclient:latest
+
