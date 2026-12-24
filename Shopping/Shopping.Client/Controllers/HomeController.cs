@@ -18,7 +18,7 @@ namespace Shopping.Client.Controllers
 
         public HomeController(IHttpClientFactory httpClientFactory, ILogger<HomeController> logger)
         {
-            Console.WriteLine("fssds");
+            Console.WriteLine("sfsfsdsdds");
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
             _httpClient = httpClientFactory.CreateClient("ShoppingAPIClient");
         }
