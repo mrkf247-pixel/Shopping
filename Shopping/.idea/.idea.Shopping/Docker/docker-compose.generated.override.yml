@@ -1,0 +1,39 @@
+# This is a generated file. Not intended for manual editing.
+version: "3.4"
+services:
+  shopping.api:
+    build:
+      context: "/home/mmdrz/Desktop/ReviewApp/UdemyPlus/run-devops-main/Shopping"
+      dockerfile: "Shopping.API/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net5.0/Shopping.API.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "shoppingapi:dev"
+    ports: []
+    volumes:
+    - "/home/mmdrz/Desktop/ReviewApp/UdemyPlus/run-devops-main/Shopping/Shopping.API:/app:rw"
+    - "/home/mmdrz/Desktop/ReviewApp/UdemyPlus/run-devops-main/Shopping:/src:rw"
+    - "/home/mmdrz/.nuget/packages:/root/.nuget/packages"
+    working_dir: "/app"
+  shopping.client:
+    build:
+      context: "/home/mmdrz/Desktop/ReviewApp/UdemyPlus/run-devops-main/Shopping"
+      dockerfile: "Shopping.Client/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net5.0/Shopping.Client.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "shoppingclient:dev"
+    ports: []
+    volumes:
+    - "/home/mmdrz/Desktop/ReviewApp/UdemyPlus/run-devops-main/Shopping/Shopping.Client:/app:rw"
+    - "/home/mmdrz/Desktop/ReviewApp/UdemyPlus/run-devops-main/Shopping:/src:rw"
+    - "/home/mmdrz/.nuget/packages:/root/.nuget/packages"
+    working_dir: "/app"
